@@ -1,4 +1,8 @@
 """Lambda: runs checks. Invoked by EventBridge Scheduler (all parents) or by the API (one parent, async)."""
+from sardi import config
+
+config.load()
+
 from sardi import db, pipeline
 
 

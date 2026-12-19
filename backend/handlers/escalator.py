@@ -1,4 +1,8 @@
 """Lambda invoked by the Step Functions escalation state machine."""
+from sardi import config
+
+config.load()
+
 from sardi import alerts, db, tokens
 
 

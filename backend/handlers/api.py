@@ -4,6 +4,10 @@ import os
 import re
 import traceback
 
+from sardi import config
+
+config.load()
+
 from sardi import db, openmeteo, tokens
 from sardi.seed import demo_parents
 

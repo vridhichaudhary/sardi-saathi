@@ -9,6 +9,8 @@ def synthetic_snapshot(kind: str, now) -> dict:
     lo, hi = tonight_window(now)
     if kind == "cold_wave":
         t, app, wind, vis, pm25, pm10 = 3.0, 0.5, 18.0, 150.0, 195.0, 330.0
+    elif kind == "moderate":
+        t, app, wind, vis, pm25, pm10 = 11.0, 9.0, 8.0, 3500.0, 62.0, 110.0
     elif kind == "quiet":
         t, app, wind, vis, pm25, pm10 = 17.0, 16.0, 6.0, 7000.0, 22.0, 45.0
     else:
