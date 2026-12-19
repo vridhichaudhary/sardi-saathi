@@ -1,0 +1,75 @@
+"use client";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { api, CONDITION_LABEL, HEATING_LABEL } from "@/lib/api";
+
+export default function AddParent() {
+  const router = useRouter();
+  const [f, setF] = useState({ name: "", age: "", cityQuery: "", conditions: [] as string[], heating: "coal", ventilated: true,
+    pName: "Priya", pEmail: "", bName: "", bEmail: "" });
+  const [geo, setGeo] = useState<{ city: string; state?: string; lat: number; lon: number } | null>(null);
+  const [geoErr, setGeoErr] = useState("");
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const set = (k: string, v: any) => setF((s) => ({ ...s, [k]: v }));
+
+  async function lookup() {
+    setGeoErr(""); setGeo(null);
+    try { setGeo(await api(`/geocode?q=${encodeURIComponent(f.cityQuery)}`)); } catch { setGeoErr("City not found. Try a nearby larger city."); }
+  }
+  async function submit(e: React.FormEvent) {
+    e.preventDefault(); setErr("");
+    if (!geo) { setErr("Please search and confirm the city first."); return; }
+    setBusy(true);
+    try {
+      await api("/parents", { method: "POST", body: {
+        name: f.name, age: Number(f.age), city: geo.city, state: geo.state, lat: geo.lat, lon: geo.lon,
+        conditions: f.conditions, heating: f.heating, ventilated: f.ventilated,
+        primary: { name: f.pName, email: f.pEmail }, backup: f.bName || f.bEmail ? { name: f.bName, email: f.bEmail } : null } });
+      router.push("/dashboard/");
+    } catch (e: any) { setErr(e.message); setBusy(false); }
+  }
+
+  return (
+    <form onSubmit={submit} className="space-y-5">
+      <h1 className="text-3xl font-bold text-emberdark">Add a parent</h1>
+      <div className="card space-y-4">
+        <div><label className="label">Parent&apos;s name</label><input className="input" required value={f.name} onChange={(e) => set("name", e.target.value)} placeholder="Kamla Devi" /></div>
+        <div className="grid grid-cols-2 gap-3">
+          <div><label className="label">Age</label><input className="input" type="number" min={18} max={120} required value={f.age} onChange={(e) => set("age", e.target.value)} /></div>
+          <div><label className="label">City</label>
+            <div className="flex gap-2"><input className="input" required value={f.cityQuery} onChange={(e) => { set("cityQuery", e.target.value); setGeo(null); }} placeholder="Lucknow" />
+              <button type="button" className="btn btn-ghost" onClick={lookup} disabled={!f.cityQuery}>Find</button></div></div>
+        </div>
+        {geo && <p className="text-sm text-ok font-semibold">✓ {geo.city}{geo.state ? `, ${geo.state}` : ""} ({geo.lat.toFixed(2)}, {geo.lon.toFixed(2)})</p>}
+        {geoErr && <p className="text-sm text-bad">{geoErr}</p>}
+        <fieldset><legend className="label">Health conditions</legend>
+          <div className="flex flex-wrap gap-2">
+            {Object.entries(CONDITION_LABEL).map(([k, v]) => {
+              const on = f.conditions.includes(k);
+              return <button type="button" key={k} onClick={() => set("conditions", on ? f.conditions.filter((c) => c !== k) : [...f.conditions, k])}
+                className={`px-4 py-2 rounded-full border-2 font-semibold min-h-[44px] ${on ? "bg-frost text-white border-frost" : "bg-white border-sand"}`}>{v}</button>;
+            })}
+          </div></fieldset>
+        <div className="grid grid-cols-2 gap-3">
+          <div><label className="label">Heating at night</label>
+            <select className="input" value={f.heating} onChange={(e) => set("heating", e.target.value)}>
+              {Object.entries(HEATING_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+          <div><label className="label">Is the room ventilated?</label>
+            <select className="input" value={String(f.ventilated)} onChange={(e) => set("ventilated", e.target.value === "true")}>
+              <option value="true">Yes, a window or vent is open</option><option value="false">No, closed room</option></select></div>
+        </div>
+      </div>
+      <div className="card space-y-3"><h2 className="font-bold text-lg">Who should we alert?</h2>
+        <p className="text-sm text-ink/70">Emails are sent with Amazon SES. In sandbox mode, both addresses must be verified.</p>
+        <div className="grid sm:grid-cols-2 gap-3">
+          <div><label className="label">Primary contact name</label><input className="input" required value={f.pName} onChange={(e) => set("pName", e.target.value)} /></div>
+          <div><label className="label">Primary email</label><input className="input" type="email" required value={f.pEmail} onChange={(e) => set("pEmail", e.target.value)} /></div>
+          <div><label className="label">Backup contact name</label><input className="input" value={f.bName} onChange={(e) => set("bName", e.target.value)} /></div>
+          <div><label className="label">Backup email</label><input className="input" type="email" value={f.bEmail} onChange={(e) => set("bEmail", e.target.value)} /></div>
+        </div></div>
+      {err && <p className="text-bad font-semibold">{err}</p>}
+      <button className="btn btn-primary w-full text-lg" disabled={busy}>{busy ? "Saving…" : "Add parent"}</button>
+    </form>
+  );
+}
