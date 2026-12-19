@@ -41,6 +41,10 @@ def build_email(parent: dict, alert: dict, token: str | None, kind: str = "alert
                   for f in factors)
     why_txt = "\n".join(f"  - {f['label']}: {f['detail']} (+{f['points']:.0f})" for f in factors)
     hi = alert.get("message_hi") or ""
+    acts = alert.get("actions") or []
+    acts_html = ("<h4 style='margin:18px 0 6px'>Suggested actions</h4><ul style='margin:0;padding-left:18px'>"
+                 + "".join(f"<li>{html.escape(a)}</li>" for a in acts) + "</ul>") if acts else ""
+    acts_txt = ("Suggested actions:\n" + "\n".join(f"  - {a}" for a in acts) + "\n") if acts else ""
     greeting = f"Hi {to_name}," if to_name else "Hi,"
     if kind == "backup":
         intro = (f"{greeting} we could not reach {name}'s primary contact in time. "
@@ -68,12 +72,13 @@ background:#fffaf3;padding:22px;border-radius:14px;border:1px solid #ecd9c3">
 <p>{html.escape(intro)}</p>
 <p style="font-size:17px;line-height:1.5">{html.escape(alert['message'])}</p>
 {f'<p style="font-size:17px">{html.escape(hi)}</p>' if hi else ''}
+{acts_html}
 {button}
 <h4 style="margin:18px 0 6px">Why you got this</h4><ul style="margin:0;padding-left:18px">{why}</ul>
 <p style="color:#7a6a5f;font-size:13px;margin-top:14px">Data last updated: <b>{fmt_ist(alert.get('data_updated_at'))}</b>
 {' (SIMULATED)' if sim else ''}. These are suggested actions, not medical advice.</p>
 <hr style="border:none;border-top:1px solid #ecd9c3"><p style="font-size:12px;color:#7a6a5f">{html.escape(DISCLAIMER)}</p></div>"""
-    text = (f"{'[SIMULATED] ' if sim else ''}{subject}\n\n{intro}\n\n{alert['message']}\n{hi}\n{btn_txt}\n"
+    text = (f"{'[SIMULATED] ' if sim else ''}{subject}\n\n{intro}\n\n{alert['message']}\n{hi}\n{acts_txt}{btn_txt}\n"
             f"Confidence: {conf_label}. Risk {alert['score']}/100 ({alert['band']}).\nWhy you got this:\n{why_txt}\n\n"
             f"Data last updated: {fmt_ist(alert.get('data_updated_at'))}\n\n{DISCLAIMER}\n")
     return {"subject": subject, "html": html_body, "text": text}

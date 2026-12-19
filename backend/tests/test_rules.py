@@ -54,4 +54,4 @@ def test_template_mentions_specifics():
     s = score_risk(KAMLA, SEVERE, NOW)
     out = render(KAMLA, SEVERE, s, "ESCALATE")
     assert "3°C" in out["message"] and "340" in out["message"] and "asthma" in out["message"]
-    assert "window" in out["message"] and out["message_hi"]
+    assert "window" in " ".join(out["actions"]) and out["message_hi"]

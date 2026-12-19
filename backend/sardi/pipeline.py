@@ -60,7 +60,7 @@ def run_check(parent_id: str, mode: str = "manual", sim_kind: str | None = None,
         condition = rules.primary_condition(scored)
         dec = db.put_decision(parent_id, {
             "decision": res["decision"], "path": res["path"], "fallback_reason": res["fallback_reason"],
-            "message": res["message"], "message_hi": res.get("message_hi", ""), "reasoning": res["reasoning"],
+            "message": res["message"], "actions": res.get("actions", []), "message_hi": res.get("message_hi", ""), "reasoning": res["reasoning"],
             "score": scored["score"], "band": scored["band"], "confidence": scored["confidence"],
             "confidence_reasons": scored["confidence_reasons"], "factors": scored["factors"],
             "condition": condition, "data_updated_at": snapshot["fetched_at"], "simulated": bool(sim_kind),
@@ -89,6 +89,7 @@ def _send_alert(parent: dict, dec: dict, sim_kind: str | None) -> str:
         int(float(os.environ.get("ACK_MINUTES", "15")) * 60)
     alert = db.put_alert(parent["id"], {
         "decision": dec["decision"], "condition": dec["condition"], "message": dec["message"],
+        "actions": dec.get("actions", []),
         "message_hi": dec.get("message_hi", ""), "reasoning": dec["reasoning"], "score": dec["score"],
         "band": dec["band"], "confidence": dec["confidence"], "factors": dec["factors"][:4],
         "data_updated_at": dec["data_updated_at"], "simulated": bool(sim_kind), "sim_kind": sim_kind,

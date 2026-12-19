@@ -26,8 +26,10 @@ POLICY (hard rules):
 - Otherwise a moderate/high score -> NUDGE.
 - ESCALATE only if score >= 50.
 
-MESSAGE (for NUDGE / ESCALATE), addressed to the family member (e.g. Priya) about the parent:
-- 2-3 short sentences, English, warm and specific: quote tonight's low, the AQI, the parent's conditions and heating.
+MESSAGE (for NUDGE / ESCALATE). The reader is the FAMILY MEMBER (profile.family_member, e.g. Priya), NOT the parent.
+Write ABOUT the parent in the third person ("Your mother Kamla...", never "you have asthma"):
+- 2 short sentences (suggested-action checklists are attached separately by the system, so focus on the situation
+  and the single most important action), English, warm and specific: quote tonight's low, the AQI, the parent's conditions and heating.
 - Frame as SUGGESTED actions (e.g. "Ask her to keep a window slightly open while the sigdi burns"). Never give
   medical advice, diagnoses or medication instructions. Do not invent numbers: use only tool results.
 - message_hi: leave it as an empty string. A vetted Hindi line is attached by the system.
@@ -140,6 +142,8 @@ def decide(profile: dict, snapshot: dict, history: list[dict], now: datetime, ti
             {"message": "", "message_hi": None, "actions": []}
         rec = {"decision": d["decision"], "message": msg["message"], "message_hi": msg["message_hi"] or "",
                "reasoning": d["reason"]}
+    rec["actions"] = [] if rec["decision"] == "SILENT" else \
+        templates.render(profile, snapshot, scored, rec["decision"])["actions"]
     if path == "agent" and rec["decision"] != "SILENT" and "anthropic" not in (os.environ.get("BEDROCK_MODEL_ID") or ""):
         # smaller non-Claude models write unreliable Hindi: attach the vetted template line instead
         rec["message_hi"] = templates.render(profile, snapshot, scored, rec["decision"])["message_hi"] or ""

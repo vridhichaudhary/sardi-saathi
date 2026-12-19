@@ -52,7 +52,7 @@ def render(profile: dict, snapshot: dict, scored: dict, decision: str) -> dict:
         actions.append(f"Please call {first} now to check in.")
     if not actions:
         actions.append("A quick, friendly call tonight is a good idea.")
-    msg = " ".join(parts + actions[:2])
+    msg = " ".join(parts)
     hi = {"co": "कृपया उनसे कहें कि हीटर/सिगड़ी जलते समय खिड़की थोड़ी खुली रखें।",
           "aqi": "धुएँ से बचने के लिए खिड़कियाँ बंद रखें और दवा/इन्हेलर पास रखें।",
           "cold": "आज रात बहुत ठंड है — गर्म कपड़े पहनें और गर्म चीज़ें पिएँ।"}

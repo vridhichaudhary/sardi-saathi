@@ -109,6 +109,9 @@ function Detail() {
             <div className="mt-4 space-y-2">
               <p className="text-lg leading-snug">{d.message}</p>
               {d.message_hi && <p className="text-lg">{d.message_hi}</p>}
+              {d.actions?.length > 0 && (<div className="rounded-xl bg-amber-50 border border-amber-200 p-3">
+                <p className="font-bold text-sm mb-1">Suggested actions</p>
+                <ul className="list-disc ml-5 text-[15px] space-y-1">{d.actions.map((a: string) => <li key={a}>{a}</li>)}</ul></div>)}
               <p className="text-sm text-ink/70">Suggested actions only. This is not medical advice. In an emergency call 112.</p>
               <details className="text-sm"><summary className="cursor-pointer font-semibold">Why the agent chose {d.decision}</summary>
                 <p className="mt-1">{d.reasoning}</p>
