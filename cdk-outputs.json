@@ -1,8 +1,0 @@
-{
-  "SardiSaathi": {
-    "ApiUrl": "https://nzobpro5d7.execute-api.ap-south-1.amazonaws.com",
-    "WebUrl": "https://main.d1hta6tfm8twg3.amplifyapp.com",
-    "StateMachineArn": "arn:aws:states:ap-south-1:805327057398:stateMachine:SardiSaathiEscalation",
-    "AmplifyAppId": "d1hta6tfm8twg3"
-  }
-}
