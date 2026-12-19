@@ -30,7 +30,8 @@ MESSAGE (for NUDGE / ESCALATE), addressed to the family member (e.g. Priya) abou
 - 2-3 short sentences, English, warm and specific: quote tonight's low, the AQI, the parent's conditions and heating.
 - Frame as SUGGESTED actions (e.g. "Ask her to keep a window slightly open while the sigdi burns"). Never give
   medical advice, diagnoses or medication instructions. Do not invent numbers: use only tool results.
-- message_hi: one short Hindi line (Devanagari) with the single most important suggestion, or empty.
+- message_hi: leave it as an empty string. A vetted Hindi line is attached by the system.
+- Refer to the parent by first name. Never assume gender: do not use he/she/him/her.
 - For SILENT, message is empty; reasoning must explain in one or two plain sentences WHY staying quiet is right.
 - reasoning: 1-2 sentences, plain language, mentions the score, confidence and any fatigue/cooldown applied.
 """
@@ -139,5 +140,8 @@ def decide(profile: dict, snapshot: dict, history: list[dict], now: datetime, ti
             {"message": "", "message_hi": None, "actions": []}
         rec = {"decision": d["decision"], "message": msg["message"], "message_hi": msg["message_hi"] or "",
                "reasoning": d["reason"]}
+    if path == "agent" and rec["decision"] != "SILENT" and "anthropic" not in (os.environ.get("BEDROCK_MODEL_ID") or ""):
+        # smaller non-Claude models write unreliable Hindi: attach the vetted template line instead
+        rec["message_hi"] = templates.render(profile, snapshot, scored, rec["decision"])["message_hi"] or ""
     return {"path": path, "fallback_reason": fb_reason, "scored": scored, "tool_calls": ctx.tool_calls,
             "model_id": os.environ.get("BEDROCK_MODEL_ID") if path == "agent" else None, **rec}
