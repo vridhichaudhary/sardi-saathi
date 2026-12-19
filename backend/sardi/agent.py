@@ -100,7 +100,7 @@ def build_agent(ctx: Ctx):
         return "recorded"
 
     model = BedrockModel(
-        model_id=os.environ.get("BEDROCK_MODEL_ID", "apac.amazon.nova-lite-v1:0"),
+        model_id=os.environ.get("BEDROCK_MODEL_ID", "apac.amazon.nova-pro-v1:0"),
         region_name=os.environ.get("BEDROCK_REGION", "ap-south-1"),
         temperature=0.2, max_tokens=700,
         boto_client_config=Config(read_timeout=20, connect_timeout=5, retries={"max_attempts": 1}),

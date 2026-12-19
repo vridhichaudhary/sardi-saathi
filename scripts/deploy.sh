@@ -12,7 +12,7 @@ echo "==> 2/4 backend (CDK)"
 ( cd infra && npm ci --no-audit --no-fund >/dev/null && npx cdk bootstrap "aws://$CDK_DEFAULT_ACCOUNT/$AWS_REGION" >/dev/null 2>&1 || true
   npx cdk deploy --require-approval never --outputs-file ../cdk-outputs.json \
     -c senderEmail="$SENDER_EMAIL" -c demoPrimaryEmail="${PRIMARY_EMAIL:-$SENDER_EMAIL}" -c demoBackupEmail="${BACKUP_EMAIL:-${PRIMARY_EMAIL:-$SENDER_EMAIL}}" \
-    -c bedrockModelId="${BEDROCK_MODEL_ID:-apac.amazon.nova-lite-v1:0}" -c bedrockRegion="${BEDROCK_REGION:-ap-south-1}" )
+    -c bedrockModelId="${BEDROCK_MODEL_ID:-apac.amazon.nova-pro-v1:0}" -c bedrockRegion="${BEDROCK_REGION:-ap-south-1}" )
 API_URL=$(python3 -c "import json;print(json.load(open('cdk-outputs.json'))['SardiSaathi']['ApiUrl'])")
 APP_ID=$(python3 -c "import json;print(json.load(open('cdk-outputs.json'))['SardiSaathi']['AmplifyAppId'])")
 WEB_URL=$(python3 -c "import json;print(json.load(open('cdk-outputs.json'))['SardiSaathi']['WebUrl'])")

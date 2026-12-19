@@ -51,7 +51,7 @@ export class SardiStack extends cdk.Stack {
       SENDER_EMAIL: ctx("senderEmail", "CHANGE_ME@example.com"),
       DEMO_PRIMARY_EMAIL: ctx("demoPrimaryEmail", ctx("senderEmail", "CHANGE_ME@example.com")),
       DEMO_BACKUP_EMAIL: ctx("demoBackupEmail", ctx("senderEmail", "CHANGE_ME@example.com")),
-      BEDROCK_MODEL_ID: ctx("bedrockModelId", "apac.amazon.nova-lite-v1:0"),
+      BEDROCK_MODEL_ID: ctx("bedrockModelId", "apac.amazon.nova-pro-v1:0"),
       BEDROCK_REGION: ctx("bedrockRegion", "ap-south-1"),
       SES_REGION: ctx("sesRegion", this.region),
       ACK_MINUTES: "15",
