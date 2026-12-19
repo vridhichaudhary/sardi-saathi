@@ -55,3 +55,16 @@ def test_template_mentions_specifics():
     out = render(KAMLA, SEVERE, s, "ESCALATE")
     assert "3°C" in out["message"] and "340" in out["message"] and "asthma" in out["message"]
     assert "window" in " ".join(out["actions"]) and out["message_hi"]
+
+
+def test_guardrail_rejects_wrong_silent_and_wrong_alert():
+    mid = dict(min_temp_c=10.8, min_apparent_c=9.7, max_wind_kmh=7, min_visibility_m=5500, pm25=111, pm10=113,
+               aqi=270, fetched_at=NOW.isoformat())
+    prof = dict(name="Ramesh", city="Delhi", age=74, conditions=["heart", "diabetes"], heating="electric", ventilated=True)
+    s = score_risk(prof, mid, NOW)
+    assert 25 <= s["score"] < 70
+    assert validate_agent_decision("SILENT", s, [], NOW, prof)          # real-data case that fooled the LLM
+    assert validate_agent_decision("NUDGE", s, [], NOW, prof) is None
+    hist = [{"decision": "NUDGE", "condition": s["factors"][0]["key"], "created_at": (NOW - timedelta(hours=2)).isoformat()}]
+    assert validate_agent_decision("NUDGE", s, hist, NOW, prof)         # cooldown: alerting again is wrong
+    assert validate_agent_decision("SILENT", s, hist, NOW, prof) is None

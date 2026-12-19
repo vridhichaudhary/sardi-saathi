@@ -92,7 +92,7 @@ def build_agent(ctx: Ctx):
         """Record the final decision. decision is SILENT, NUDGE or ESCALATE. Call exactly once, last."""
         ctx.tool_calls.append("record_decision")
         decision = (decision or "").strip().upper()
-        err = rules.validate_agent_decision(decision, ctx.scored, ctx.history, ctx.now)
+        err = rules.validate_agent_decision(decision, ctx.scored, ctx.history, ctx.now, ctx.profile)
         if err:
             return f"REJECTED: {err}. Reconsider and call record_decision again."
         ctx.recorded = {"decision": decision, "message": message.strip(), "message_hi": (message_hi or "").strip(),

@@ -59,7 +59,8 @@ def decide(profile: dict, scored: dict, history: list[dict], now: datetime) -> d
     return {"decision": "NUDGE", "reason": f"Moderate-to-high risk ({score}/100); a gentle reminder is useful."}
 
 
-def validate_agent_decision(decision: str, scored: dict, history: list[dict], now: datetime) -> str | None:
+def validate_agent_decision(decision: str, scored: dict, history: list[dict], now: datetime,
+                            profile: dict | None = None) -> str | None:
     """Return an error string if the agent's decision breaks a hard guard-rail, else None."""
     score, conf = scored["score"], scored["confidence"]
     if decision not in ("SILENT", "NUDGE", "ESCALATE"):
@@ -70,4 +71,11 @@ def validate_agent_decision(decision: str, scored: dict, history: list[dict], no
         return "agent escalated below the escalation floor"
     if decision != "SILENT" and score < 25:
         return "agent alerted on a low-risk night"
+    if profile is not None:
+        expected = decide(profile, scored, history, now)
+        if decision == "SILENT" and expected["decision"] != "SILENT":
+            return (f"policy says {expected['decision']} here ({expected['reason']}); SILENT is only correct below "
+                    "score 25, inside the 12h cooldown, or on low-confidence data that is not severe")
+        if decision != "SILENT" and expected["decision"] == "SILENT":
+            return f"policy says SILENT here ({expected['reason']})"
     return None
