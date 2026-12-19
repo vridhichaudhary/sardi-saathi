@@ -107,6 +107,8 @@ def parent_view(p):
 def route(event):
     method = event["requestContext"]["http"]["method"]
     path = event["rawPath"]
+    if method == "OPTIONS":  # CORS preflight (headers are added by API Gateway)
+        return {"statusCode": 204, "body": ""}
     qs = event.get("queryStringParameters") or {}
     if path == "/health":
         return resp(200, {"ok": True})
