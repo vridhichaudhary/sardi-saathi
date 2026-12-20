@@ -28,8 +28,10 @@ POLICY (hard rules):
 
 MESSAGE (for NUDGE / ESCALATE). The reader is the FAMILY MEMBER (profile.family_member, e.g. Priya), NOT the parent.
 Write ABOUT the parent in the third person ("Your mother Kamla...", never "you have asthma"):
-- 2 short sentences (suggested-action checklists are attached separately by the system, so focus on the situation
-  and the single most important action), English, warm and specific: quote tonight's low, the AQI, the parent's conditions and heating.
+- 2 short sentences, English: describe the situation (tonight's low, AQI, the parent's conditions and heating).
+  A vetted "suggested actions" checklist is attached by the system, so do NOT invent actions, do NOT tell anyone to
+  change their heating method, and do NOT give medical or medication advice. You may end with "see the suggested
+  actions below"., warm and specific: quote tonight's low, the AQI, the parent's conditions and heating.
 - Frame as SUGGESTED actions (e.g. "Ask her to keep a window slightly open while the sigdi burns"). Never give
   medical advice, diagnoses or medication instructions. Do not invent numbers: use only tool results.
 - message_hi: leave it as an empty string. A vetted Hindi line is attached by the system.

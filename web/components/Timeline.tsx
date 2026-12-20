@@ -2,12 +2,14 @@
 import { useEffect, useState } from "react";
 import { api, istTime } from "@/lib/api";
 import { Loading, SimBadge } from "@/components/ui";
+import { Icon } from "@/components/Icon";
 
-const META: Record<string, [string, string]> = {
-  DECISION: ["🧠", "Decision"], EMAIL_SENT_PRIMARY: ["📧", "Alert sent"], ESCALATION_TIMER_STARTED: ["⏱️", "Escalation timer"],
-  ACK_RECEIVED: ["✅", "Acknowledged"], NO_ACK_REMINDING: ["🔁", "No ack"], REMINDER_SENT_PRIMARY: ["📧", "Reminder sent"],
-  NO_ACK_BACKUP: ["⚠️", "Still no ack"], BACKUP_ALERTED: ["📞", "Backup contact alerted"], EMAIL_FAILED: ["❗", "Email problem"],
-  ESCALATION_SKIPPED: ["⏭️", "Skipped"],
+const META: Record<string, [string, string, string]> = {
+  DECISION: ["brain", "Decision", "bg-frost"], EMAIL_SENT_PRIMARY: ["mail", "Alert emailed", "bg-ember"],
+  ESCALATION_TIMER_STARTED: ["clock", "Escalation timer started", "bg-warn"], ACK_RECEIVED: ["check", "Acknowledged", "bg-ok"],
+  NO_ACK_REMINDING: ["clock", "No acknowledgement yet", "bg-warn"], REMINDER_SENT_PRIMARY: ["mail", "Reminder sent", "bg-ember"],
+  NO_ACK_BACKUP: ["alert", "Still no acknowledgement", "bg-bad"], BACKUP_ALERTED: ["phone", "Backup contact alerted", "bg-bad"],
+  EMAIL_FAILED: ["alert", "Email problem", "bg-bad"], ESCALATION_SKIPPED: ["clock", "Skipped", "bg-slate-400"],
 };
 
 export function AlertTimeline({ alertId }: { alertId: string }) {
@@ -42,22 +44,22 @@ export function AlertTimeline({ alertId }: { alertId: string }) {
   return (
     <div>
       <div className="flex flex-wrap items-center gap-2 mb-3">
-        <b className="text-lg">Escalation timeline</b>{alert.simulated && <SimBadge />}
+        <b className="text-lg">Live timeline</b>{alert.simulated && <SimBadge />}
         <span className={`text-xs font-bold px-2 py-1 rounded-full ${alert.status === "ACKED" ? "bg-ok text-white" : alert.status === "BACKUP_ALERTED" ? "bg-bad text-white" : "bg-sand"}`}>{alert.status}</span>
       </div>
       {waiting && (
         <div className="rounded-xl bg-amber-50 border border-amber-300 p-3 mb-3 text-sm">
-          ⏳ Waiting for acknowledgement. Next step in <b>{left}s</b>: {nextLabel}. {left === 0 && "(any moment now)"}
+          Waiting for acknowledgement. Next step in <b>{left}s</b>: {nextLabel}. {left === 0 && "(any moment now)"}
         </div>
       )}
-      <ol className="relative border-l-2 border-sand ml-3 space-y-4">
+      <ol className="relative border-l-2 border-sand ml-4 space-y-5">
         {timeline.map((e: any, i: number) => {
-          const [icon, label] = META[e.kind] ?? ["•", e.kind];
+          const [icon, label, tone] = META[e.kind] ?? ["clock", e.kind, "bg-slate-400"];
           return (
-            <li key={i} className="ml-5">
-              <span className="absolute -left-[15px] bg-cream text-lg">{icon}</span>
-              <div className="font-semibold">{label} <span className="font-normal text-xs text-ink/60">· {istTime(e.at)}</span></div>
-              <div className="text-sm text-ink/80">{e.detail}</div>
+            <li key={i} className="ml-7">
+              <span className={`absolute -left-[17px] grid place-items-center w-8 h-8 rounded-full text-white ring-4 ring-white ${tone}`}><Icon name={icon} className="w-4 h-4" /></span>
+              <div className="font-semibold">{label} <span className="font-normal text-xs text-ink/55">· {istTime(e.at)}</span></div>
+              <div className="text-sm text-ink/75">{e.detail}</div>
             </li>
           );
         })}

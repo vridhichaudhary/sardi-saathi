@@ -3,7 +3,9 @@
 @tailwind utilities;
 body { @apply bg-cream text-ink antialiased; font-size: 17px; line-height: 1.55; }
 h1, h2, h3 { @apply font-display; }
-.card { @apply bg-white/90 border border-sand rounded-2xl shadow-sm p-5; }
+.card { @apply bg-white border border-sand/80 rounded-2xl shadow-[0_1px_2px_rgba(60,30,10,.06),0_8px_24px_-12px_rgba(60,30,10,.12)] p-5 sm:p-6; }
+.eyebrow { @apply text-xs font-bold tracking-[0.14em] uppercase; }
+.section-title { @apply font-display text-2xl font-bold text-ink; }
 .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-semibold transition disabled:opacity-50 min-h-[48px]; }
 .btn-primary { @apply bg-ember text-white hover:bg-emberdark; }
 .btn-ghost { @apply bg-white border border-sand text-ink hover:bg-sand; }
