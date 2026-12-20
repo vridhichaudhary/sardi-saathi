@@ -34,9 +34,10 @@ function Row({ p }: { p: any }) {
           </div>
         ) : <p className="text-sm text-muted sm:text-right">Open to run a check.</p>}
         {d && (
-          <p className="text-sm text-muted sm:col-span-2 line-clamp-2 mt-1">
-            {d.reasoning} <Stamps checkedAt={d.created_at} dataAt={d.data_updated_at} simulated={d.simulated} />
-          </p>
+          <div className="sm:col-span-2 mt-1">
+            <p className="text-sm text-muted line-clamp-2">{d.reasoning}</p>
+            <div className="mt-0.5"><Stamps checkedAt={d.created_at} dataAt={d.data_updated_at} simulated={d.simulated} /></div>
+          </div>
         )}
       </div>
       <Icon name="arrow" className="w-4 h-4 text-muted/50 group-hover:text-ink mt-5 shrink-0 hidden sm:block" />

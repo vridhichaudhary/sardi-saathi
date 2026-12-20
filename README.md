@@ -38,8 +38,8 @@ Every alert shows the data's last-updated time, a confidence badge, "why you got
 actions** (never medical advice), a disclaimer, and "In an emergency call 112".
 
 ![Dashboard](docs/screenshots/dashboard.jpg)
-![Alert decision](docs/screenshots/alert-decision.jpg)
-![Escalation timeline](docs/screenshots/escalation-timeline.jpg)
+![Parent detail](docs/screenshots/parent-detail.jpg)
+![Agent decision](docs/screenshots/alert-decision.jpg)
 
 ## Demo mode (the whole story in 30 seconds)
 
@@ -156,7 +156,7 @@ Secrets Manager is about $0.40 a month. **Expected total: a few dollars at most.
   show data age and confidence, and stay quiet or hedge when it is weak.
 - **Email only.** SMS in India needs DLT/sender-ID registration. SES is in sandbox, so only verified addresses receive mail.
 - **No user accounts.** Anyone with the link can use the demo. Alerts for an acknowledged escalation are keyed by an unguessable id.
-- **CO risk is inferred** from heating method, ventilation and temperature. There is no sensor.
+- **CO risk is inferred** from heating method, ventilation and temperature. There is no sensor. Electric heaters emit no CO, so they are scored as a separate "room-heater risk" and never counted as CO.
 
 ## Repo layout
 
