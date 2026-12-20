@@ -51,7 +51,7 @@ def test_co_depends_on_heating_and_ventilation():
     coal_open = score_risk(prof(heating="coal", ventilated=True), cold, NOW)
     elec = score_risk(prof(heating="electric", ventilated=True), cold, NOW)
     none = score_risk(prof(heating="none"), cold, NOW)
-    co = lambda r: next((f["points"] for f in r["factors"] if f["key"] == "co"), 0)
+    co = lambda r: next((f["points"] for f in r["factors"] if f["key"] in ("co", "heater")), 0)
     assert co(coal_closed) > co(coal_open) > co(elec) > co(none) == 0
     assert co(coal_closed) == round(25 * 1.0 * 1.3, 1)
 
@@ -92,3 +92,20 @@ def test_confidence_missing_and_disagreement():
     assert data_confidence(snap(alt_min_temp_c=12 + 9), NOW)["level"] == "low"
     assert data_confidence(snap(alt_min_temp_c=12 + 2), NOW)["level"] == "high"
     assert data_confidence(snap(fetched_at=None), NOW)["level"] == "low"
+
+
+def test_electric_heater_is_not_labelled_carbon_monoxide():
+    r = score_risk(prof(heating="electric"), snap(min_temp_c=3, min_apparent_c=3), NOW)
+    keys = [f["key"] for f in r["factors"]]
+    assert "heater" in keys and "co" not in keys
+    f = next(x for x in r["factors"] if x["key"] == "heater")
+    assert "not CO" in f["detail"]
+    gas = score_risk(prof(heating="gas"), snap(min_temp_c=3, min_apparent_c=3), NOW)
+    assert "co" in [x["key"] for x in gas["factors"]]
+
+
+def test_raw_total_matches_factor_sum_and_cap_flag():
+    r = score_risk(prof(age=85, conditions=["asthma", "heart"], heating="coal", ventilated=False),
+                   snap(min_temp_c=-1, min_apparent_c=-5, aqi=450, min_visibility_m=50), NOW)
+    assert abs(r["raw_total"] - sum(f["points"] for f in r["factors"])) < 0.11
+    assert r["capped"] and r["score"] == 100

@@ -3,6 +3,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { api } from "@/lib/api";
 import { Loading } from "@/components/ui";
+import { Icon } from "@/components/Icon";
 
 function Ack() {
   const t = useSearchParams().get("t") ?? "";
@@ -16,17 +17,19 @@ function Ack() {
       .catch((e) => { setMsg(e.message); setState("bad"); });
   }, [t]);
   if (state === "working") return <Loading text="Acknowledging…" />;
-  return state === "ok" ? (
-    <div className="card text-center py-10 space-y-3 border-ok/40">
-      <div className="text-6xl">✅</div>
-      <h1 className="text-3xl font-bold text-ok">Thank you, acknowledged</h1>
-      <p>We&apos;ve stopped the escalation{name ? ` for ${name}` : ""}. No one else will be alerted.</p>
-      <p className="text-sm text-ink/70">Please still call and check in if you can. In an emergency call <b>112</b>.</p>
-    </div>
-  ) : (
-    <div className="card text-center py-10 space-y-3 border-bad/40">
-      <div className="text-6xl">⚠️</div><h1 className="text-2xl font-bold text-bad">This link didn&apos;t work</h1>
-      <p>{msg || "It may be invalid or expired."}</p><p className="text-sm">If you are worried, please call your parent now. In an emergency call <b>112</b>.</p>
+  return (
+    <div className="max-w-md mx-auto panel panel-pad mt-10 text-center">
+      <div className={`mx-auto grid place-items-center w-12 h-12 rounded-full border ${state === "ok" ? "border-line text-ink" : "border-line"}`} style={{ color: state === "ok" ? undefined : "#9B2F2F" }}>
+        <Icon name={state === "ok" ? "check" : "alert"} className="w-6 h-6" /></div>
+      {state === "ok" ? (<>
+        <h1 className="text-xl mt-4">Acknowledged</h1>
+        <p className="text-muted mt-1.5">Escalation has stopped{name ? ` for ${name}` : ""}. No one else will be alerted.</p>
+        <p className="text-xs text-muted mt-4">Please still check in if you can. In an emergency call 112.</p>
+      </>) : (<>
+        <h1 className="text-xl mt-4">This link didn&apos;t work</h1>
+        <p className="text-muted mt-1.5">{msg || "It may be invalid or expired."}</p>
+        <p className="text-xs text-muted mt-4">If you are worried, please call your parent now. In an emergency call 112.</p>
+      </>)}
     </div>
   );
 }

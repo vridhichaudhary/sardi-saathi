@@ -1,14 +1,22 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-body { @apply bg-cream text-ink antialiased; font-size: 17px; line-height: 1.55; }
-h1, h2, h3 { @apply font-display; }
-.card { @apply bg-white border border-sand/80 rounded-2xl shadow-[0_1px_2px_rgba(60,30,10,.06),0_8px_24px_-12px_rgba(60,30,10,.12)] p-5 sm:p-6; }
-.eyebrow { @apply text-xs font-bold tracking-[0.14em] uppercase; }
-.section-title { @apply font-display text-2xl font-bold text-ink; }
-.btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-semibold transition disabled:opacity-50 min-h-[48px]; }
-.btn-primary { @apply bg-ember text-white hover:bg-emberdark; }
-.btn-ghost { @apply bg-white border border-sand text-ink hover:bg-sand; }
-.btn-frost { @apply bg-frost text-white hover:bg-slate-700; }
-.input { @apply w-full rounded-xl border border-sand bg-white px-3 py-3 min-h-[48px]; }
-.label { @apply block text-sm font-semibold mb-1 text-emberdark; }
+
+html { -webkit-text-size-adjust: 100%; }
+body { @apply bg-canvas text-ink antialiased font-sans; font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { @apply font-semibold tracking-tight; }
+:focus-visible { outline: 2px solid #B94F2A; outline-offset: 2px; border-radius: 6px; }
+
+@layer components {
+  .panel { @apply bg-surface border border-line rounded-2xl; }
+  .panel-pad { @apply p-5 sm:p-6; }
+  .section-label { @apply text-xs font-medium uppercase tracking-[0.08em] text-muted; }
+  .divide-line > * + * { @apply border-t border-line; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 h-11 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap; }
+  .btn-primary { @apply bg-accent text-white hover:bg-[#a34624] active:bg-[#8f3d20]; }
+  .btn-secondary { @apply bg-surface border border-line text-ink hover:bg-soft active:bg-[#e8e9e6]; }
+  .input { @apply w-full rounded-xl border border-line bg-surface px-3 h-11 text-sm placeholder:text-muted/70 focus:border-accent; }
+  .label { @apply block text-xs font-medium text-muted mb-1.5; }
+  .dl-label { @apply text-xs text-muted; }
+  .dl-value { @apply text-sm font-medium; }
+}

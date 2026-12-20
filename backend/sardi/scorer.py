@@ -162,13 +162,20 @@ def score_risk(profile: dict, snapshot: dict, now: datetime | None = None) -> di
         vent = 0.5 if ventilated else 1.3
         med = 1.2 if ({"asthma", "heart"} & conds) else 1.0
         co_pts = CO_BASE[heating] * cold_factor * vent * med
-        label = {"coal": "coal sigdi/angithi", "gas": "gas heater", "electric": "electric heater"}[heating]
         notes_ = ["room not ventilated" if not ventilated else "room ventilated"]
         if med > 1:
             notes_.append("asthma/heart condition")
-        factors.append({"key": "co", "label": "Carbon-monoxide risk", "points": round(co_pts, 1),
-                        "base": CO_BASE[heating], "multiplier": round(cold_factor * vent * med, 2),
-                        "detail": f"{label} on a {temp:.0f}°C night", "notes": notes_})
+        if heating == "electric":
+            # Electric heaters emit no carbon monoxide: same points, honest label, and not counted as a CO factor.
+            factors.append({"key": "heater", "label": "Room-heater risk", "points": round(co_pts, 1),
+                            "base": CO_BASE[heating], "multiplier": round(cold_factor * vent * med, 2),
+                            "detail": f"electric heater on a {temp:.0f}°C night (overheating and closed-room risk, not CO)",
+                            "notes": notes_})
+        else:
+            label = {"coal": "coal sigdi/angithi", "gas": "gas heater"}[heating]
+            factors.append({"key": "co", "label": "Carbon-monoxide risk", "points": round(co_pts, 1),
+                            "base": CO_BASE[heating], "multiplier": round(cold_factor * vent * med, 2),
+                            "detail": f"{label} on a {temp:.0f}°C night", "notes": notes_})
 
     total = sum(f["points"] for f in factors)
     score = int(min(100, round(total)))
@@ -176,6 +183,8 @@ def score_risk(profile: dict, snapshot: dict, now: datetime | None = None) -> di
     conf = data_confidence(snapshot, now)
     return {
         "score": score,
+        "raw_total": round(total, 1),
+        "capped": total > 100,
         "band": band_for(score),
         "factors": factors,
         "confidence": conf["level"],

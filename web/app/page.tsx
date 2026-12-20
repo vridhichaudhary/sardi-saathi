@@ -1,136 +1,100 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { Disclaimer } from "@/components/ui";
 
 const NIGHTS = [
-  { tag: "SILENT", icon: "moon", title: "Quiet night", temp: "17°C", aqi: "AQI 45", score: 12, tone: "from-dusk to-frost", ring: "text-frost",
-    body: "Mild, clear. The agent says nothing, and tells Priya why.", foot: "No alert · no ping" },
-  { tag: "NUDGE", icon: "bell", title: "Cold, hazy night", temp: "11°C", aqi: "AQI 107", score: 40, tone: "from-warn to-glow", ring: "text-warn",
-    body: "One gentle heads-up. A repeat within 12 hours is suppressed.", foot: "1 email · fatigue-protected" },
-  { tag: "ESCALATE", icon: "alert", title: "Cold wave + smog", temp: "3°C", aqi: "AQI 358", score: 100, tone: "from-bad to-ember", ring: "text-bad",
-    body: "Severe. One-tap acknowledge, then reminder, then the backup contact.", foot: "Escalation timeline" },
+  { tag: "Silent", tone: "#6C7A70", temp: "17°C", aqi: "AQI 45", score: 12, body: "Mild and clear. The agent says nothing, and tells Priya why." },
+  { tag: "Nudge", tone: "#8A7440", temp: "11°C", aqi: "AQI 107", score: 40, body: "One gentle heads-up. A repeat within 12 hours is suppressed." },
+  { tag: "Escalate", tone: "#9B2F2F", temp: "3°C", aqi: "AQI 358", score: 100, body: "Severe. One-tap acknowledge, then a reminder, then the backup contact." },
 ];
-
 const STEPS = [
-  { icon: "chart", t: "Score it", d: "A tested, deterministic 0–100 score from cold, wind chill, Indian AQI and fog, scaled by age, conditions and heating." },
-  { icon: "brain", t: "Decide it", d: "An AI agent on Amazon Bedrock picks SILENT, NUDGE or ESCALATE. It weighs alert fatigue and how fresh the data is." },
-  { icon: "bell", t: "Escalate it", d: "One-tap acknowledge. No reply? We re-alert you, then your backup contact, all on a live timeline." },
+  ["Score", "A tested, deterministic 0–100 score from cold, wind chill, Indian AQI and fog, scaled by age, conditions and heating."],
+  ["Decide", "An AI agent on Amazon Bedrock chooses silent, nudge or escalate, weighing alert fatigue and how fresh the data is."],
+  ["Escalate", "One-tap acknowledge. With no reply, the primary contact is reminded, then the backup contact is alerted."],
 ];
 
 export default function Landing() {
   return (
-    <div>
-      {/* hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-night via-dusk to-[#5a3a3a] text-white">
-        <div className="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-glow/30 blur-3xl" aria-hidden />
-        <div className="max-w-5xl mx-auto px-4 pt-12 pb-16 sm:pt-16 sm:pb-20 grid md:grid-cols-[1.15fr_1fr] gap-10 items-center relative">
-          <div>
-            <p className="eyebrow text-glow">Cold waves · Smog · Carbon monoxide</p>
-            <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.1] mt-3">
-              The best alert is often <span className="text-glow">no alert.</span>
-            </h1>
-            <p className="mt-5 text-lg text-white/85 max-w-xl">
-              Sardi Saathi watches tonight&apos;s cold and Indian AQI for parents who live alone. It stays quiet on safe nights,
-              wakes you on the one that matters, and calls your backup if you don&apos;t answer.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/dashboard/" className="btn bg-glow text-night hover:bg-orange-300 text-lg px-6">Open the demo <Icon name="arrow" /></Link>
-              <Link href="/add/" className="btn border border-white/30 text-white hover:bg-white/10">Add a parent</Link>
+    <div className="min-h-screen bg-surface">
+      <header className="border-b border-line">
+        <div className="max-w-[1040px] mx-auto px-4 sm:px-8 h-14 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
+            <span className="grid place-items-center w-8 h-8 rounded-lg bg-side text-white"><Icon name="flame" className="w-[18px] h-[18px]" /></span>Sardi Saathi
+          </Link>
+          <Link href="/dashboard/" className="btn btn-secondary !h-9">Open dashboard</Link>
+        </div>
+      </header>
+
+      <section className="max-w-[1040px] mx-auto px-4 sm:px-8 pt-14 pb-16 grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
+        <div>
+          <p className="section-label">Cold waves · Smog · Carbon monoxide</p>
+          <h1 className="text-4xl sm:text-5xl leading-[1.08] mt-3 font-semibold tracking-tight">The best alert is often no alert.</h1>
+          <p className="mt-5 text-lg text-muted max-w-xl">
+            Sardi Saathi watches tonight&apos;s cold and Indian AQI for parents who live alone. It stays quiet on safe nights, tells you
+            on the one that matters, and alerts a backup contact if you don&apos;t answer.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/dashboard/" className="btn btn-primary">Open the demo<Icon name="arrow" className="w-4 h-4" /></Link>
+            <Link href="/add/" className="btn btn-secondary">Add a parent</Link>
+          </div>
+        </div>
+
+        {/* sample alert */}
+        <div className="panel overflow-hidden shadow-[0_12px_32px_-16px_rgba(25,27,29,0.18)]">
+          <div className="px-5 py-3 border-b border-line flex items-center justify-between text-sm">
+            <span className="font-semibold" style={{ color: "#9B2F2F" }}>Escalate</span><span className="text-muted">Lucknow · tonight</span>
+          </div>
+          <div className="p-5">
+            <div className="flex items-center gap-4">
+              <div className="grid place-items-center w-14 h-14 rounded-full border-4 text-lg font-semibold tabular-nums" style={{ borderColor: "#9B2F2F" }}>100</div>
+              <div><div className="font-semibold">Kamla, 68</div><div className="text-sm text-muted">Asthma, High BP · Coal sigdi · Closed room</div></div>
             </div>
-            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/75">
-              <li className="flex items-center gap-1.5"><Icon name="shield" className="w-4 h-4" />Shows data age and confidence</li>
-              <li className="flex items-center gap-1.5"><Icon name="check" className="w-4 h-4" />Suggested actions, never medical advice</li>
+            <p className="mt-4 text-sm">Your mother Kamla is at severe risk tonight. Low of 3°C, AQI 358, and a coal sigdi in a closed room.</p>
+            <ul className="mt-3 space-y-1.5 text-sm">
+              <li className="flex gap-2"><Icon name="check" className="w-4 h-4 mt-0.5 text-muted shrink-0" />Ask Kamla to keep a window slightly open while the sigdi burns.</li>
+              <li className="flex gap-2"><Icon name="check" className="w-4 h-4 mt-0.5 text-muted shrink-0" />Please call Kamla now to check in.</li>
             </ul>
-          </div>
-
-          {/* sample alert */}
-          <div className="rounded-2xl bg-white text-ink shadow-2xl overflow-hidden rotate-[1.2deg] md:ml-auto w-full max-w-sm">
-            <div className="bg-gradient-to-r from-bad to-ember text-white px-4 py-2.5 flex items-center justify-between">
-              <span className="flex items-center gap-2 font-bold text-sm"><Icon name="alert" className="w-4 h-4" />ESCALATE · Lucknow</span>
-              <span className="text-xs bg-white/20 rounded-full px-2 py-0.5">tonight</span>
-            </div>
-            <div className="p-4">
-              <div className="flex items-center gap-3">
-                <div className="grid place-items-center w-16 h-16 rounded-full border-[6px] border-bad text-bad font-bold text-xl">100</div>
-                <div><div className="font-bold text-lg leading-tight">Kamla, 68</div>
-                  <div className="text-xs text-ink/60">Asthma · High BP · Coal sigdi</div></div>
-              </div>
-              <p className="mt-3 text-[15px] leading-snug">Your mother Kamla is at severe risk tonight. Low of <b>3°C</b>, AQI <b>358</b>, and a coal sigdi in a closed room.</p>
-              <div className="mt-3 rounded-lg bg-amber-50 border border-amber-200 p-2.5 text-sm flex gap-2"><Icon name="check" className="w-4 h-4 mt-0.5 text-ok shrink-0" />Ask Kamla to keep a window slightly open while the sigdi burns.</div>
-              <div className="mt-3 flex items-center justify-between text-xs text-ink/60">
-                <span className="inline-flex items-center gap-1"><Icon name="clock" className="w-3.5 h-3.5" />Updated 6:42 pm IST</span>
-                <span className="font-bold text-ok bg-ok/10 rounded-full px-2 py-0.5">HIGH CONFIDENCE</span>
-              </div>
-            </div>
+            <p className="mt-4 pt-3 border-t border-line text-xs text-muted">Data updated 6:42 pm IST · High confidence · Suggested actions only</p>
           </div>
         </div>
       </section>
 
-      {/* three nights */}
-      <section className="max-w-5xl mx-auto px-4 py-14">
-        <p className="eyebrow text-ember">The core idea</p>
-        <h2 className="section-title text-3xl mt-1">Three nights, three different answers</h2>
-        <p className="text-ink/70 mt-2 max-w-2xl">Most alert apps ping you every night, so you learn to ignore them. Sardi Saathi treats staying quiet as a decision, and shows its reasoning either way.</p>
-        <div className="grid md:grid-cols-3 gap-5 mt-8">
-          {NIGHTS.map((n) => (
-            <div key={n.tag} className="card !p-0 overflow-hidden">
-              <div className={`bg-gradient-to-r ${n.tone} text-white px-5 py-3 flex items-center justify-between`}>
-                <span className="flex items-center gap-2 font-bold"><Icon name={n.icon} className="w-5 h-5" />{n.tag}</span>
-                <span className="text-sm opacity-90">score {n.score}</span>
+      <section className="border-t border-line bg-canvas">
+        <div className="max-w-[1040px] mx-auto px-4 sm:px-8 py-14">
+          <p className="section-label">The core idea</p>
+          <h2 className="text-2xl mt-2">Three nights, three different answers</h2>
+          <p className="text-muted mt-2 max-w-2xl">Most alert apps ping you every night until you ignore them. Here, staying quiet is a decision, and the reasoning is always shown.</p>
+          <div className="panel mt-7 grid md:grid-cols-3 md:divide-x divide-y md:divide-y-0 divide-line overflow-hidden">
+            {NIGHTS.map((n) => (
+              <div key={n.tag} className="p-5">
+                <div className="flex items-center justify-between"><span className="font-semibold" style={{ color: n.tone }}>{n.tag}</span><span className="text-sm text-muted tabular-nums">Score {n.score}</span></div>
+                <div className="text-sm text-muted mt-1">{n.temp} · {n.aqi}</div>
+                <p className="text-sm mt-3">{n.body}</p>
               </div>
-              <div className="p-5">
-                <h3 className="font-bold text-lg">{n.title}</h3>
-                <div className="flex gap-2 mt-2 text-sm">
-                  <span className="inline-flex items-center gap-1 bg-mist rounded-full px-2.5 py-1"><Icon name="thermo" className="w-4 h-4 text-frost" />{n.temp}</span>
-                  <span className="inline-flex items-center gap-1 bg-mist rounded-full px-2.5 py-1"><Icon name="cloud" className="w-4 h-4 text-frost" />{n.aqi}</span>
-                </div>
-                <p className="mt-3 text-[15px]">{n.body}</p>
-                <p className="mt-3 text-xs font-bold uppercase tracking-wide text-ink/50">{n.foot}</p>
-              </div>
-            </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="max-w-[1040px] mx-auto px-4 sm:px-8 py-14 grid md:grid-cols-[1fr_2fr] gap-10">
+        <div>
+          <p className="section-label">How it works</p>
+          <h2 className="text-2xl mt-2">Score. Decide. Escalate.</h2>
+        </div>
+        <ol className="divide-line border-y border-line">
+          {STEPS.map(([t, d], i) => (
+            <li key={t} className="py-4 grid grid-cols-[28px_1fr] gap-3"><span className="text-sm text-muted tabular-nums pt-0.5">{i + 1}</span>
+              <div><div className="font-semibold">{t}</div><p className="text-sm text-muted mt-0.5">{d}</p></div></li>
           ))}
-        </div>
+        </ol>
       </section>
 
-      {/* persona */}
-      <section className="bg-sand/50 border-y border-sand">
-        <div className="max-w-5xl mx-auto px-4 py-12 grid md:grid-cols-[auto_1fr] gap-8 items-center">
-          <div className="flex -space-x-3" aria-hidden>
-            <span className="grid place-items-center w-20 h-20 rounded-full bg-frost text-white text-3xl font-display font-bold border-4 border-cream">P</span>
-            <span className="grid place-items-center w-20 h-20 rounded-full bg-ember text-white text-3xl font-display font-bold border-4 border-cream">K</span>
-          </div>
-          <div>
-            <p className="eyebrow text-frost">Meet Priya and Kamla</p>
-            <p className="text-xl mt-2 leading-snug"><b>Priya, 29,</b> is a software engineer in Bengaluru. Her mother <b>Kamla, 68,</b> lives alone in Lucknow with asthma and high BP, and burns a coal <i>sigdi</i> on cold nights, a real carbon-monoxide risk in a closed room.</p>
-            <p className="mt-2 text-ink/75">Priya doesn&apos;t want 20 pings a week. She wants <b>one</b> message on the night it matters.</p>
-          </div>
+      <section className="border-t border-line">
+        <div className="max-w-[1040px] mx-auto px-4 sm:px-8 py-10 grid md:grid-cols-[1fr_auto] gap-6 items-center">
+          <p className="text-[15px] max-w-2xl"><b>Priya, 29,</b> lives in Bengaluru. Her mother <b>Kamla, 68,</b> lives alone in Lucknow with asthma and high BP, and burns a coal sigdi on cold nights. Priya wants one message on the night it matters.</p>
+          <Link href="/dashboard/" className="btn btn-primary">See it in 30 seconds</Link>
         </div>
-      </section>
-
-      {/* how it works */}
-      <section className="max-w-5xl mx-auto px-4 py-14">
-        <p className="eyebrow text-ember">How it works</p>
-        <h2 className="section-title text-3xl mt-1">Score it. Decide it. Escalate it.</h2>
-        <div className="grid md:grid-cols-3 gap-5 mt-8">
-          {STEPS.map((s, i) => (
-            <div key={s.t} className="card">
-              <div className="flex items-center gap-3">
-                <span className="grid place-items-center w-11 h-11 rounded-xl bg-ember/10 text-ember"><Icon name={s.icon} className="w-6 h-6" /></span>
-                <span className="text-sm font-bold text-ink/40">STEP {i + 1}</span>
-              </div>
-              <h3 className="font-bold text-xl mt-3">{s.t}</h3>
-              <p className="mt-1.5 text-[15px] text-ink/80">{s.d}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* cta */}
-      <section className="max-w-5xl mx-auto px-4 pb-16">
-        <div className="rounded-3xl bg-gradient-to-r from-night to-dusk text-white p-8 sm:p-10 flex flex-wrap items-center justify-between gap-6">
-          <div><h2 className="font-display text-2xl sm:text-3xl font-bold">See it in 30 seconds</h2>
-            <p className="text-white/80 mt-1">Load the demo family, run a quiet night, then a cold wave.</p></div>
-          <Link href="/dashboard/" className="btn bg-glow text-night hover:bg-orange-300 text-lg px-6">Open the demo <Icon name="arrow" /></Link>
-        </div>
+        <div className="max-w-[1040px] mx-auto px-4 sm:px-8 pb-8"><Disclaimer /></div>
       </section>
     </div>
   );

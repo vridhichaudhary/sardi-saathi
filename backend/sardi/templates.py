@@ -39,6 +39,8 @@ def render(profile: dict, snapshot: dict, scored: dict, decision: str) -> dict:
             profile.get("heating"), "the heater is on")
         tail = f" Never let {first} sleep with a sigdi burning in a closed room." if profile.get("heating") == "coal" else ""
         actions.append(f"Ask {first} to keep a window slightly open while {src}.{tail}")
+    if "heater" in keys:
+        actions.append(f"Suggest {first} keeps the heater on a stable surface away from bedding and curtains, and switches it off while sleeping.")
     if "aqi" in keys:
         if "co" in keys:
             actions.append("Smog is heavy too, so suggest a mask outdoors and keeping regular medicines or an inhaler within reach.")
@@ -54,7 +56,8 @@ def render(profile: dict, snapshot: dict, scored: dict, decision: str) -> dict:
         actions.append("A quick, friendly call tonight is a good idea.")
     msg = " ".join(parts)
     hi = {"co": "कृपया उनसे कहें कि हीटर/सिगड़ी जलते समय खिड़की थोड़ी खुली रखें।",
+          "heater": "कृपया उनसे कहें कि हीटर बिस्तर और पर्दों से दूर रखें और सोते समय बंद कर दें।",
           "aqi": "धुएँ से बचने के लिए खिड़कियाँ बंद रखें और दवा/इन्हेलर पास रखें।",
           "cold": "आज रात बहुत ठंड है — गर्म कपड़े पहनें और गर्म चीज़ें पिएँ।"}
-    hi_line = hi["co"] if "co" in keys else hi["aqi"] if "aqi" in keys else hi["cold"] if "cold" in keys else None
+    hi_line = hi["co"] if "co" in keys else hi["heater"] if "heater" in keys else hi["aqi"] if "aqi" in keys else hi["cold"] if "cold" in keys else None
     return {"message": msg, "message_hi": hi_line, "actions": actions}

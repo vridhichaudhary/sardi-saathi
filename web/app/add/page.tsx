@@ -32,23 +32,23 @@ export default function AddParent() {
 
   return (
     <form onSubmit={submit} className="space-y-5">
-      <h1 className="text-3xl font-bold text-emberdark">Add a parent</h1>
-      <div className="card space-y-4">
+      <header><h1 className="text-2xl">Add a parent</h1><p className="text-muted mt-1">We use these details to personalise tonight's risk score.</p></header>
+      <div className="panel panel-pad space-y-5">
         <div><label className="label">Parent&apos;s name</label><input className="input" required value={f.name} onChange={(e) => set("name", e.target.value)} placeholder="Kamla Devi" /></div>
         <div className="grid grid-cols-2 gap-3">
           <div><label className="label">Age</label><input className="input" type="number" min={18} max={120} required value={f.age} onChange={(e) => set("age", e.target.value)} /></div>
           <div><label className="label">City</label>
             <div className="flex gap-2"><input className="input" required value={f.cityQuery} onChange={(e) => { set("cityQuery", e.target.value); setGeo(null); }} placeholder="Lucknow" />
-              <button type="button" className="btn btn-ghost" onClick={lookup} disabled={!f.cityQuery}>Find</button></div></div>
+              <button type="button" className="btn btn-secondary" onClick={lookup} disabled={!f.cityQuery}>Find</button></div></div>
         </div>
-        {geo && <p className="text-sm text-ok font-semibold">✓ {geo.city}{geo.state ? `, ${geo.state}` : ""} ({geo.lat.toFixed(2)}, {geo.lon.toFixed(2)})</p>}
-        {geoErr && <p className="text-sm text-bad">{geoErr}</p>}
+        {geo && <p className="text-sm font-medium text-muted">Selected: {geo.city}{geo.state ? `, ${geo.state}` : ""} ({geo.lat.toFixed(2)}, {geo.lon.toFixed(2)})</p>}
+        {geoErr && <p className="text-sm" style={{color:"#9B2F2F"}}>{geoErr}</p>}
         <fieldset><legend className="label">Health conditions</legend>
           <div className="flex flex-wrap gap-2">
             {Object.entries(CONDITION_LABEL).map(([k, v]) => {
               const on = f.conditions.includes(k);
               return <button type="button" key={k} onClick={() => set("conditions", on ? f.conditions.filter((c) => c !== k) : [...f.conditions, k])}
-                className={`px-4 py-2 rounded-full border-2 font-semibold min-h-[44px] ${on ? "bg-frost text-white border-frost" : "bg-white border-sand"}`}>{v}</button>;
+                aria-pressed={on} className={`px-3.5 h-10 rounded-xl border text-sm font-medium transition-colors ${on ? "bg-side text-white border-side" : "bg-surface border-line hover:bg-soft"}`}>{v}</button>;
             })}
           </div></fieldset>
         <div className="grid grid-cols-2 gap-3">
@@ -60,16 +60,16 @@ export default function AddParent() {
               <option value="true">Yes, a window or vent is open</option><option value="false">No, closed room</option></select></div>
         </div>
       </div>
-      <div className="card space-y-3"><h2 className="font-bold text-lg">Who should we alert?</h2>
-        <p className="text-sm text-ink/70">Emails are sent with Amazon SES. In sandbox mode, both addresses must be verified.</p>
+      <div className="panel panel-pad space-y-3"><h2 className="text-base">Who should we alert?</h2>
+        <p className="text-sm text-muted">Emails are sent with Amazon SES. In sandbox mode, both addresses must be verified.</p>
         <div className="grid sm:grid-cols-2 gap-3">
           <div><label className="label">Primary contact name</label><input className="input" required value={f.pName} onChange={(e) => set("pName", e.target.value)} /></div>
           <div><label className="label">Primary email</label><input className="input" type="email" required value={f.pEmail} onChange={(e) => set("pEmail", e.target.value)} /></div>
           <div><label className="label">Backup contact name</label><input className="input" value={f.bName} onChange={(e) => set("bName", e.target.value)} /></div>
           <div><label className="label">Backup email</label><input className="input" type="email" value={f.bEmail} onChange={(e) => set("bEmail", e.target.value)} /></div>
         </div></div>
-      {err && <p className="text-bad font-semibold">{err}</p>}
-      <button className="btn btn-primary w-full text-lg" disabled={busy}>{busy ? "Saving…" : "Add parent"}</button>
+      {err && <p className="text-sm font-medium" style={{ color: "#9B2F2F" }}>{err}</p>}
+      <button className="btn btn-primary w-full" disabled={busy}>{busy ? "Saving…" : "Add parent"}</button>
     </form>
   );
 }

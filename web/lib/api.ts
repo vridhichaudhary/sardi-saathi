@@ -32,3 +32,9 @@ export function istTime(iso?: string | null): string {
 
 export const CONDITION_LABEL: Record<string, string> = { asthma: "Asthma", bp: "High BP", heart: "Heart", arthritis: "Arthritis", diabetes: "Diabetes" };
 export const HEATING_LABEL: Record<string, string> = { coal: "Coal angithi/sigdi", gas: "Gas heater", electric: "Electric heater", none: "No heater" };
+
+export const profileLine = (p: any) =>
+  [p.conditions.length ? p.conditions.map((c: string) => CONDITION_LABEL[c]).join(", ") : "No listed conditions",
+    HEATING_LABEL[p.heating], p.ventilated ? "Ventilated room" : "Closed room"].join(" · ");
+
+export const fmtDuration = (s: number) => (s >= 60 ? `${Math.round(s / 60)} min` : `${s} s`);
